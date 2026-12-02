@@ -1,3 +1,4 @@
+
 export interface AdventDay {
   day: number;
   title: string;
@@ -26,16 +27,16 @@ export interface AdventConfig {
 
 export const TOTAL_DAYS = 31;
 
-// 6 marcos Polaroid a los costados del calendario (4 fotos de Liseny Valentina + 2 marcos románticos listos)
+// Fotografías de Liseny para los marcos Polaroid
 export const DEFAULT_POLAROIDS: PolaroidPhoto[] = [
   {
     id: 'p1',
-    imageUrl: '/assets/aistudio/fffff_9c826690.jpeg',
+    imageUrl: '/Calendario-de-Adviento/assets/aistudio/fffff_9c826690.jpeg',
     caption: 'Tan hermosa ♡',
   },
   {
     id: 'p2',
-    imageUrl: '/assets/aistudio/nnn_67af29ae.jpeg',
+    imageUrl: '/Calendario-de-Adviento/assets/aistudio/nnn_67af29ae.jpeg',
     caption: 'Siempre linda ♡',
   },
   {
@@ -45,12 +46,12 @@ export const DEFAULT_POLAROIDS: PolaroidPhoto[] = [
   },
   {
     id: 'p4',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-01_at_9.56.19_PM_158960d1.jpeg',
+    imageUrl: '/Calendario-de-Adviento/assets/aistudio/WhatsApp_Image_2026-12-01_at_9.56.19_PM_158960d1.jpeg',
     caption: 'Esos ojitos ♡',
   },
   {
     id: 'p5',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-01_at_9.56.18_PM_0fbe50f6.jpeg',
+    imageUrl: '/Calendario-de-Adviento/assets/aistudio/WhatsApp_Image_2026-12-01_at_9.56.18_PM_0fbe50f6.jpeg',
     caption: 'Mi sonrisa favorita',
   },
   {
