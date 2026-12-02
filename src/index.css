@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Dancing Script", Georgia, cursive;
+  --font-cursive: "Dancing Script", Georgia, cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #14060a;
+    color: #fff8f0;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.font-cursive {
+  font-family: var(--font-cursive);
+}
+
+/* Snowfall & warm candlelight animations using compositor-only properties */
+@keyframes snowfall-slow {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(28px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes candlelight-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.98;
+    transform: scale(1.06);
+  }
+}
+
+.animate-snow {
+  animation: snowfall-slow var(--snow-duration, 14s) linear var(--snow-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-candle {
+  animation: candlelight-breathe 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Deckled paper edge effect for the love note and opened cursive letters */
+.parchment-note {
+  background: linear-gradient(155deg, #f5e2ca 0%, #ead0b0 55%, #dfbf98 100%);
+  box-shadow:
+    0 20px 40px -15px rgba(0, 0, 0, 0.75),
+    inset 0 0 28px rgba(139, 86, 46, 0.16);
+}
+
+/* Classic Polaroid paper texture */
+.polaroid-frame {
+  background: linear-gradient(170deg, #ffffff 0%, #f8f2ea 100%);
+  box-shadow:
+    0 18px 36px -12px rgba(0, 0, 0, 0.78),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Frosted burgundy-rose glass matching the cozy Christmas aesthetic */
+.glass-cabin {
+  background: linear-gradient(160deg, rgba(72, 24, 34, 0.62) 0%, rgba(36, 12, 18, 0.72) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 224, 198, 0.18);
+  box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.7);
+}
+
+.glass-gift-unlocked {
+  background: linear-gradient(165deg, rgba(255, 243, 232, 0.94) 0%, rgba(244, 214, 198, 0.9) 100%);
+  box-shadow:
+    0 12px 26px -10px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(255, 200, 120, 0.35);
+}
+
+.glass-gift-day1 {
+  background: linear-gradient(165deg, rgba(255, 248, 236, 0.98) 0%, rgba(255, 226, 178, 0.94) 100%);
+  box-shadow:
+    0 14px 30px -8px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(255, 202, 110, 0.65);
+}
+
+.glass-gift-locked {
+  background: linear-gradient(165deg, rgba(226, 194, 188, 0.78) 0%, rgba(176, 134, 132, 0.72) 100%);
+  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-snow,
+  .animate-candle {
+    animation: none !important;
+  }
+}

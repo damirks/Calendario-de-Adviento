@@ -1,0 +1,6 @@
+{
+  "name": "Mi Calendario de Adviento",
+  "description": "Calendario de adviento personalizado día a día para diciembre con cartas animadas, poemas de amor y postales navideñas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
