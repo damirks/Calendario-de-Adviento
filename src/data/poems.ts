@@ -1,3 +1,4 @@
+
 export interface AdventDay {
   day: number;
   title: string;
@@ -26,16 +27,19 @@ export interface AdventConfig {
 
 export const TOTAL_DAYS = 31;
 
-// 6 marcos Polaroid a los costados del calendario (4 fotos de Liseny Valentina + 2 marcos románticos listos)
+// Ruta compatible con GitHub Pages
+const ASSETS_PATH = `${import.meta.env.BASE_URL}assets/aistudio/`;
+
+// 6 marcos Polaroid
 export const DEFAULT_POLAROIDS: PolaroidPhoto[] = [
   {
     id: 'p1',
-    imageUrl: '/assets/aistudio/fffff_9c826690.jpeg',
+    imageUrl: `${ASSETS_PATH}fffff_9c826690.jpeg`,
     caption: 'Tan hermosa ♡',
   },
   {
     id: 'p2',
-    imageUrl: '/assets/aistudio/nnn_67af29ae.jpeg',
+    imageUrl: `${ASSETS_PATH}nnn_67af29ae.jpeg`,
     caption: 'Siempre linda ♡',
   },
   {
@@ -45,12 +49,12 @@ export const DEFAULT_POLAROIDS: PolaroidPhoto[] = [
   },
   {
     id: 'p4',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-01_at_9.56.19_PM_158960d1.jpeg',
+    imageUrl: `${ASSETS_PATH}WhatsApp_Image_2026-12-01_at_9.56.19_PM_158960d1.jpeg`,
     caption: 'Esos ojitos ♡',
   },
   {
     id: 'p5',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-01_at_9.56.18_PM_0fbe50f6.jpeg',
+    imageUrl: `${ASSETS_PATH}WhatsApp_Image_2026-12-01_at_9.56.18_PM_0fbe50f6.jpeg`,
     caption: 'Mi sonrisa favorita',
   },
   {
@@ -451,9 +455,11 @@ export function getCountdownToEndOfYear(now: Date = new Date()): {
 } {
   const year = now.getFullYear();
   const isBeforeOrOnChristmas = now.getMonth() === 11 && now.getDate() <= 24;
+
   const target = isBeforeOrOnChristmas
     ? new Date(year, 11, 25, 0, 0, 0)
     : new Date(year + 1, 0, 1, 0, 0, 0);
+
   const targetLabel = isBeforeOrOnChristmas
     ? 'para nuestra Navidad ♡'
     : 'para nuestro Año Nuevo ♡';
@@ -471,6 +477,7 @@ export function getCountdownToEndOfYear(now: Date = new Date()): {
 
   const diffMs = Math.max(0, target.getTime() - now.getTime());
   const totalSeconds = Math.floor(diffMs / 1000);
+
   const days = Math.floor(totalSeconds / 86400);
   const hours = Math.floor((totalSeconds % 86400) / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);

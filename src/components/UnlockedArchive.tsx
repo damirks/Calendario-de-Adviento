@@ -69,7 +69,7 @@ export const UnlockedArchive: React.FC<UnlockedArchiveProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenDay(item.day)}
-                    className="mt-5 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#FFD584]/15 px-4 py-2 text-xs font-semibold text-[#FFE6B5] transition-colors hover:bg-[#FFD584]/25"
+                    className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#FFD584]/15 px-4 py-2 text-xs font-semibold text-[#FFE6B5] transition-colors hover:bg-[#FFD584]/25"
                   >
                     {isRead ? (
                       <>

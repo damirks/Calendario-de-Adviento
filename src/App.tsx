@@ -125,16 +125,16 @@ export default function App() {
   const rightPolaroids = config.polaroids.slice(3, 6);
 
   return (
-    <div className="relative min-h-screen text-[#FFF8F0]">
+    <div className="relative min-h-screen overflow-x-hidden text-[#FFF8F0]">
       <CabinBackdrop />
 
-      {/* Clean 3-zone header without any configuration/editor controls */}
-      <header className="relative z-20 mx-auto max-w-[1440px] px-4 pt-4 sm:px-6">
-        <div className="glass-cabin flex items-center justify-between gap-8 rounded-2xl px-5 py-3.5 sm:px-7">
+      {/* Responsive 3-zone header: fits cleanly on 360px mobile AND 1440px PC */}
+      <header className="relative z-20 mx-auto max-w-[1440px] px-3 pt-3 sm:px-6 sm:pt-4">
+        <div className="glass-cabin flex items-center justify-between gap-2 rounded-2xl px-3.5 py-3 sm:gap-8 sm:px-7 sm:py-3.5">
           <button
             type="button"
             onClick={() => setActiveTab('inicio')}
-            className="font-cursive text-2xl font-bold tracking-wide text-[#FFF8F0] whitespace-nowrap shrink-0 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[#FFD57A] sm:text-[26px]"
+            className="max-w-[185px] truncate font-cursive text-xl font-bold tracking-wide text-[#FFF8F0] whitespace-nowrap shrink-0 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[#FFD57A] sm:max-w-none sm:text-[26px]"
           >
             Para {config.recipientName} ♡
           </button>
@@ -177,17 +177,19 @@ export default function App() {
             <button
               type="button"
               onClick={handleOpenTodayAction}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#FFD584] px-4 py-2 text-xs font-semibold text-[#470E18] whitespace-nowrap shrink-0 shadow-[0_6px_20px_rgba(255,213,132,0.3)] transition-colors hover:bg-[#FFE3A8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE3A8]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#FFD584] px-3 py-2 text-xs font-semibold text-[#470E18] whitespace-nowrap shrink-0 shadow-[0_6px_20px_rgba(255,213,132,0.3)] transition-colors hover:bg-[#FFE3A8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE3A8] sm:gap-2 sm:px-4"
             >
               <Heart className="h-3.5 w-3.5 fill-[#470E18]" />
-              <span>Abrir Carta de Hoy</span>
+              <span className="sm:hidden">Carta de Hoy</span>
+              <span className="hidden sm:inline">Abrir Carta de Hoy</span>
             </button>
           </div>
         </div>
 
+        {/* Compact Mobile Secondary Nav */}
         <nav
           aria-label="Navegación móvil"
-          className="mt-2.5 flex items-center justify-center gap-4 rounded-xl border border-[#FFE0C6]/15 bg-[#2A0E16]/75 px-3 py-2 md:hidden"
+          className="mt-2 flex items-center justify-center gap-3 rounded-xl border border-[#FFE0C6]/15 bg-[#2A0E16]/75 px-3 py-1.5 md:hidden"
         >
           {(
             [
@@ -201,7 +203,7 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`rounded-lg px-4 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                className={`min-h-11 rounded-lg px-4 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                   isActive
                     ? 'bg-[#FFD584]/20 text-[#FFE4B8]'
                     : 'text-[#EBD0C8]/80 hover:text-[#FFF8F0]'
@@ -216,9 +218,9 @@ export default function App() {
 
       <main className="relative z-10">
         {activeTab === 'inicio' && (
-          <div className="mx-auto max-w-[1440px] px-4 pb-12 pt-6 sm:px-6 lg:pt-8">
+          <div className="mx-auto max-w-[1440px] px-3 pb-12 pt-5 sm:px-6 sm:pt-6 lg:pt-8">
             {/* Hero Title + Top-Right Countdown Card */}
-            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-6">
               <div className="hidden items-center justify-start lg:col-span-3 lg:flex">
                 <div className="flex items-end gap-2.5 opacity-95">
                   <TulipStem variant="blush" className="h-24 w-14 -rotate-6" />
@@ -233,16 +235,16 @@ export default function App() {
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="text-center lg:col-span-6"
               >
-                <h1 className="font-cursive text-[clamp(2.65rem,5vw,4.35rem)] font-bold leading-[1.08] text-[#FFF5EA] text-balance drop-shadow-[0_4px_24px_rgba(255,190,140,0.28)]">
+                <h1 className="font-cursive text-[clamp(2.35rem,7.5vw,4.35rem)] font-bold leading-[1.08] text-[#FFF5EA] text-balance drop-shadow-[0_4px_24px_rgba(255,190,140,0.28)]">
                   Para {config.recipientName} ♡
                 </h1>
-                <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#F4D9D2]/95 text-balance sm:text-base">
+                <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-[#F4D9D2]/95 text-balance sm:mt-3 sm:text-base">
                   {config.heroSubtitle}
                 </p>
 
                 <div
                   aria-hidden="true"
-                  className="mx-auto mt-4 flex max-w-xs items-center justify-center gap-3 text-[#F2B8A2]/75"
+                  className="mx-auto mt-3.5 flex max-w-xs items-center justify-center gap-3 text-[#F2B8A2]/75 sm:mt-4"
                 >
                   <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#F2B8A2]/45" />
                   <GerberaBloom variant="gold" className="h-5 w-5" />
@@ -281,11 +283,11 @@ export default function App() {
               </motion.div>
             )}
 
-            {/* Main 3-Column Stage: Balanced 3 Polaroids Left | 31-Day Calendar Center | 3 Polaroids Right */}
-            <div className="mt-10 grid grid-cols-1 items-start gap-7 md:grid-cols-[170px_minmax(0,1fr)_170px] lg:grid-cols-[290px_minmax(0,1fr)_290px] xl:grid-cols-[336px_minmax(0,1fr)_336px] xl:gap-8">
-              {/* Left Side: 2-col staggered Polaroid collage + Torn Parchment Note */}
+            {/* Main 3-Column Stage: Responsive across Mobile (<768), Tablet (768-1023), and PC (1024+) */}
+            <div className="mt-12 grid grid-cols-1 items-start gap-7 md:mt-14 md:grid-cols-[152px_minmax(0,1fr)_152px] md:gap-4 lg:mt-12 lg:grid-cols-[290px_minmax(0,1fr)_290px] lg:gap-6 xl:grid-cols-[336px_minmax(0,1fr)_336px] xl:gap-8">
+              {/* Left Side: Polaroids + Torn Parchment Note */}
               <aside className="order-2 flex flex-col items-center gap-7 md:order-1">
-                <div className="grid grid-cols-2 items-start gap-x-4 gap-y-5 md:grid-cols-1 lg:grid-cols-2">
+                <div className="grid w-full grid-cols-2 place-items-center gap-x-3 gap-y-5 md:grid-cols-1 lg:grid-cols-2 lg:gap-x-4">
                   {leftPolaroids[0] && (
                     <PolaroidFrame
                       photo={leftPolaroids[0]}
@@ -303,7 +305,7 @@ export default function App() {
                     />
                   )}
                   {leftPolaroids[2] && (
-                    <div className="col-span-2 flex justify-center md:col-span-1 lg:col-span-2">
+                    <div className="col-span-2 flex w-full justify-center md:col-span-1 lg:col-span-2">
                       <PolaroidFrame
                         photo={leftPolaroids[2]}
                         rotationClass="-rotate-2"
@@ -317,7 +319,7 @@ export default function App() {
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="parchment-note relative mt-1 w-full max-w-[245px] -rotate-1 rounded-xl border border-[#CFA072]/70 px-5 pb-6 pt-8 text-center text-[#3D1219]"
+                  className="parchment-note relative mt-1 w-full max-w-[245px] -rotate-1 rounded-xl border border-[#CFA072]/70 px-4 pb-6 pt-8 text-center text-[#3D1219] lg:px-5"
                 >
                   <svg
                     aria-hidden="true"
@@ -333,9 +335,9 @@ export default function App() {
 
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-4 -left-4 drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]"
+                    className="pointer-events-none absolute -bottom-4 -left-3 drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]"
                   >
-                    <GerberaBloom variant="crimson" className="h-10 w-10" />
+                    <GerberaBloom variant="crimson" className="h-9 w-9 sm:h-10 sm:w-10" />
                   </div>
 
                   <p className="whitespace-pre-line font-cursive text-xl font-semibold leading-snug text-[#43111A] xl:text-2xl">
@@ -351,21 +353,21 @@ export default function App() {
               {/* Centerpiece: Frosted Glass 31-Day Gift Grid */}
               <section
                 aria-label="Calendario de adviento del 1 al 31 de diciembre"
-                className="order-1 relative md:order-2"
+                className="order-1 relative pt-6 sm:pt-0 md:order-2"
               >
-                {/* Bouquets positioned ABOVE the frosted card rim so zero text is ever covered */}
+                {/* Bouquets visible on BOTH mobile (scaled) and desktop above the frosted rim */}
                 <FloralCornerBouquet
                   side="left"
-                  className="pointer-events-none absolute -left-3 -top-24 z-10 hidden sm:block"
+                  className="pointer-events-none absolute -left-2 -top-12 z-10 origin-bottom-left scale-75 sm:-left-3 sm:-top-24 sm:scale-100"
                 />
                 <FloralCornerBouquet
                   side="right"
-                  className="pointer-events-none absolute -right-3 -top-24 z-10 hidden sm:block"
+                  className="pointer-events-none absolute -right-2 -top-12 z-10 origin-bottom-right scale-75 sm:-right-3 sm:-top-24 sm:scale-100"
                 />
 
-                <div className="glass-cabin relative z-20 rounded-3xl px-4 pb-7 pt-7 sm:px-6 sm:pb-9 sm:pt-8">
-                  {/* Unboxed metadata line completely free of overlaps */}
-                  <div className="mb-7 flex items-center justify-between gap-2 text-xs text-[#EBD0C8]/90">
+                <div className="glass-cabin relative z-20 rounded-3xl px-3.5 pb-6 pt-6 sm:px-6 sm:pb-9 sm:pt-8">
+                  {/* Unboxed metadata line with generous bottom space so Day 1 callout never touches it */}
+                  <div className="mb-10 flex items-center justify-between gap-2 text-xs text-[#EBD0C8]/90 sm:mb-9">
                     <span>
                       {unlockStatus.isDecember
                         ? `${unlockStatus.currentDayOfMonth} de diciembre`
@@ -377,8 +379,8 @@ export default function App() {
                     <span>{openedDays.length} leídas</span>
                   </div>
 
-                  {/* Days 1 to 30 in a crisp 6x5 grid */}
-                  <div className="grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-5 sm:gap-x-3.5 sm:gap-y-7 xl:grid-cols-6">
+                  {/* Days 1 to 30: 3-col mobile, 5-col tablet, 6-col desktop */}
+                  <div className="grid grid-cols-3 gap-x-2.5 gap-y-5 sm:grid-cols-5 sm:gap-x-3.5 sm:gap-y-7 xl:grid-cols-6">
                     {firstThirtyDays.map((dayItem) => {
                       const unlocked = isDayUnlocked(dayItem.day);
                       const opened = openedDays.includes(dayItem.day);
@@ -402,13 +404,13 @@ export default function App() {
 
                   {/* Day 31 Grand Finale Centered Gift Box flanked by tulips & gerberas */}
                   {dayThirtyOne && (
-                    <div className="relative mx-auto mt-7 flex max-w-[360px] items-center justify-center gap-3">
-                      <div aria-hidden="true" className="hidden items-end gap-1 sm:flex">
-                        <TulipStem variant="coral" className="h-16 w-9 -rotate-12" />
-                        <GerberaBloom variant="blush" className="h-10 w-10" />
+                    <div className="relative mx-auto mt-7 flex max-w-[360px] items-center justify-center gap-2 sm:gap-3">
+                      <div aria-hidden="true" className="flex items-end gap-1">
+                        <TulipStem variant="coral" className="h-12 w-7 -rotate-12 sm:h-16 sm:w-9" />
+                        <GerberaBloom variant="blush" className="hidden h-10 w-10 sm:block" />
                       </div>
 
-                      <div className="w-full max-w-[230px]">
+                      <div className="w-full max-w-[205px] sm:max-w-[230px]">
                         <GiftBoxTile
                           day={dayThirtyOne.day}
                           title={dayThirtyOne.title}
@@ -425,18 +427,18 @@ export default function App() {
                         />
                       </div>
 
-                      <div aria-hidden="true" className="hidden items-end gap-1 sm:flex">
-                        <GerberaBloom variant="blush" className="h-10 w-10" />
-                        <TulipStem variant="coral" className="h-16 w-9 rotate-12" />
+                      <div aria-hidden="true" className="flex items-end gap-1">
+                        <GerberaBloom variant="blush" className="hidden h-10 w-10 sm:block" />
+                        <TulipStem variant="coral" className="h-12 w-7 rotate-12 sm:h-16 sm:w-9" />
                       </div>
                     </div>
                   )}
                 </div>
               </section>
 
-              {/* Right Side: 2-col staggered Polaroid collage + Lantern & Damir Signature */}
+              {/* Right Side: Polaroids + Lantern & Damir Signature */}
               <aside className="order-3 flex flex-col items-center gap-7">
-                <div className="grid grid-cols-2 items-start gap-x-4 gap-y-5 md:grid-cols-1 lg:grid-cols-2">
+                <div className="grid w-full grid-cols-2 place-items-center gap-x-3 gap-y-5 md:grid-cols-1 lg:grid-cols-2 lg:gap-x-4">
                   {rightPolaroids[0] && (
                     <PolaroidFrame
                       photo={rightPolaroids[0]}
@@ -454,7 +456,7 @@ export default function App() {
                     />
                   )}
                   {rightPolaroids[2] && (
-                    <div className="col-span-2 flex justify-center md:col-span-1 lg:col-span-2">
+                    <div className="col-span-2 flex w-full justify-center md:col-span-1 lg:col-span-2">
                       <PolaroidFrame
                         photo={rightPolaroids[2]}
                         rotationClass="rotate-2"
@@ -469,7 +471,7 @@ export default function App() {
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex flex-col items-center gap-3"
+                  className="flex w-full flex-col items-center gap-3"
                 >
                   <div
                     aria-hidden="true"
@@ -530,7 +532,7 @@ export default function App() {
                   <div className="glass-cabin relative w-full max-w-[240px] rounded-2xl px-5 py-4 text-center">
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-4 -right-4 drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]"
+                      className="pointer-events-none absolute -top-4 -right-3 drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)] sm:-right-4"
                     >
                       <GerberaBloom variant="gold" className="h-9 w-9" />
                     </div>
@@ -547,19 +549,19 @@ export default function App() {
             </div>
 
             {/* Quiet Romantic Footer */}
-            <footer className="mt-12 flex items-center justify-center gap-4 text-center">
+            <footer className="mt-12 flex items-center justify-center gap-3 text-center sm:gap-4">
               <span
                 aria-hidden="true"
-                className="h-[1px] w-16 bg-gradient-to-r from-transparent to-[#FFE0C6]/35 sm:w-28"
+                className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#FFE0C6]/35 sm:w-28"
               />
-              <TulipStem variant="blush" className="h-8 w-5 -rotate-12" />
-              <p className="font-cursive text-2xl text-[#F4D9D2]/95">
+              <TulipStem variant="blush" className="h-7 w-4 -rotate-12 sm:h-8 sm:w-5" />
+              <p className="font-cursive text-xl text-[#F4D9D2]/95 sm:text-2xl">
                 {config.footerText} · {config.senderName} ♡
               </p>
-              <TulipStem variant="blush" className="h-8 w-5 rotate-12" />
+              <TulipStem variant="blush" className="h-7 w-4 rotate-12 sm:h-8 sm:w-5" />
               <span
                 aria-hidden="true"
-                className="h-[1px] w-16 bg-gradient-to-l from-transparent to-[#FFE0C6]/35 sm:w-28"
+                className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#FFE0C6]/35 sm:w-28"
               />
             </footer>
           </div>

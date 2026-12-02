@@ -32,20 +32,18 @@ interface FloatingHeartSpec {
 }
 
 const HEART_BURST: FloatingHeartSpec[] = [
-  { id: 1, startX: -140, driftX: -200, riseY: -260, size: 24, delay: 0.04, duration: 2.3, color: '#E11D48', rotate: -18 },
-  { id: 2, startX: -95, driftX: -130, riseY: -320, size: 17, delay: 0.12, duration: 2.6, color: '#FFD584', rotate: 14 },
-  { id: 3, startX: -45, driftX: -75, riseY: -290, size: 28, delay: 0.02, duration: 2.4, color: '#F43F5E', rotate: -10 },
-  { id: 4, startX: 0, driftX: 10, riseY: -350, size: 22, delay: 0.1, duration: 2.8, color: '#FB7185', rotate: 12 },
-  { id: 5, startX: 50, driftX: 90, riseY: -300, size: 26, delay: 0.04, duration: 2.3, color: '#E11D48', rotate: 20 },
-  { id: 6, startX: 105, driftX: 155, riseY: -330, size: 19, delay: 0.16, duration: 2.6, color: '#FFD584', rotate: -15 },
-  { id: 7, startX: 145, driftX: 205, riseY: -250, size: 24, delay: 0.08, duration: 2.2, color: '#F43F5E', rotate: 16 },
-  { id: 8, startX: -175, driftX: -235, riseY: -200, size: 16, delay: 0.22, duration: 2.4, color: '#FDA4AF', rotate: -22 },
-  { id: 9, startX: 175, driftX: 230, riseY: -210, size: 16, delay: 0.2, duration: 2.4, color: '#FDA4AF', rotate: 22 },
-  { id: 10, startX: -20, driftX: -40, riseY: -270, size: 19, delay: 0.28, duration: 2.5, color: '#FFD584', rotate: 8 },
-  { id: 11, startX: 25, driftX: 50, riseY: -265, size: 18, delay: 0.32, duration: 2.5, color: '#FB7185', rotate: -8 },
-  { id: 12, startX: -75, driftX: -100, riseY: -230, size: 21, delay: 0.18, duration: 2.2, color: '#E11D48', rotate: 15 },
-  { id: 13, startX: -120, driftX: -150, riseY: -180, size: 15, delay: 0.35, duration: 2.5, color: '#F43F5E', rotate: -25 },
-  { id: 14, startX: 120, driftX: 155, riseY: -185, size: 15, delay: 0.38, duration: 2.5, color: '#FFD584', rotate: 25 },
+  { id: 1, startX: -110, driftX: -155, riseY: -240, size: 22, delay: 0.04, duration: 2.3, color: '#E11D48', rotate: -18 },
+  { id: 2, startX: -80, driftX: -110, riseY: -300, size: 17, delay: 0.12, duration: 2.6, color: '#FFD584', rotate: 14 },
+  { id: 3, startX: -40, driftX: -65, riseY: -275, size: 26, delay: 0.02, duration: 2.4, color: '#F43F5E', rotate: -10 },
+  { id: 4, startX: 0, driftX: 10, riseY: -330, size: 21, delay: 0.1, duration: 2.8, color: '#FB7185', rotate: 12 },
+  { id: 5, startX: 45, driftX: 80, riseY: -285, size: 25, delay: 0.04, duration: 2.3, color: '#E11D48', rotate: 20 },
+  { id: 6, startX: 85, driftX: 125, riseY: -310, size: 18, delay: 0.16, duration: 2.6, color: '#FFD584', rotate: -15 },
+  { id: 7, startX: 115, driftX: 155, riseY: -235, size: 23, delay: 0.08, duration: 2.2, color: '#F43F5E', rotate: 16 },
+  { id: 8, startX: -130, driftX: -165, riseY: -185, size: 15, delay: 0.22, duration: 2.4, color: '#FDA4AF', rotate: -22 },
+  { id: 9, startX: 130, driftX: 165, riseY: -195, size: 15, delay: 0.2, duration: 2.4, color: '#FDA4AF', rotate: 22 },
+  { id: 10, startX: -20, driftX: -35, riseY: -255, size: 18, delay: 0.28, duration: 2.5, color: '#FFD584', rotate: 8 },
+  { id: 11, startX: 25, driftX: 45, riseY: -250, size: 17, delay: 0.32, duration: 2.5, color: '#FB7185', rotate: -8 },
+  { id: 12, startX: -65, driftX: -90, riseY: -215, size: 20, delay: 0.18, duration: 2.2, color: '#E11D48', rotate: 15 },
 ];
 
 export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
@@ -134,14 +132,14 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="letter-modal-title"
-        className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0B0305]/85 p-4 backdrop-blur-md sm:p-6"
+        className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0B0305]/85 px-4 pb-6 pt-16 backdrop-blur-md sm:p-6"
       >
-        {/* Close button */}
+        {/* Close button with safe touch target */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Cerrar carta"
-          className="fixed right-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-[#FFE0C6]/25 bg-[#2A0E16]/90 text-[#FFF8F0] transition-colors hover:bg-[#491826] focus-visible:outline-2 focus-visible:outline-[#FFD57A] sm:right-6 sm:top-6"
+          className="fixed right-3 top-3 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-[#FFE0C6]/25 bg-[#2A0E16]/95 text-[#FFF8F0] transition-colors hover:bg-[#491826] focus-visible:outline-2 focus-visible:outline-[#FFD57A] sm:right-6 sm:top-6"
         >
           <X className="h-5 w-5" />
         </button>
@@ -201,7 +199,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-30 flex w-full max-w-[460px] flex-col items-center"
           >
-            <p className="mb-4 text-center font-cursive text-2xl text-[#FFE2C6]">
+            <p className="mb-4 text-center font-cursive text-xl text-[#FFE2C6] sm:text-2xl">
               Para {recipientName} · Día {dayData.day} de diciembre
             </p>
 
@@ -216,7 +214,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
                 }
               }}
               aria-label={`Abrir carta del día ${dayData.day}`}
-              className="group relative h-[290px] w-full cursor-pointer select-none sm:h-[310px]"
+              className="group relative h-[235px] w-full cursor-pointer select-none sm:h-[310px]"
               style={{ perspective: '1200px' }}
             >
               {/* Envelope back body */}
@@ -227,23 +225,23 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
                 initial={{ y: 0, opacity: 0.95 }}
                 animate={
                   phase === 'opening'
-                    ? { y: -120, opacity: 1 }
+                    ? { y: -110, opacity: 1 }
                     : { y: 8, opacity: 0.95 }
                 }
                 transition={{ duration: 0.72, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="parchment-note absolute inset-x-5 top-4 bottom-6 z-10 flex flex-col items-center justify-center rounded-xl border border-[#C89B6E]/50 p-6 text-center"
+                className="parchment-note absolute inset-x-4 top-4 bottom-5 z-10 flex flex-col items-center justify-center rounded-xl border border-[#C89B6E]/50 p-4 text-center sm:inset-x-5 sm:bottom-6 sm:p-6"
               >
-                <p className="text-xs font-medium text-[#7D3A2D]">
+                <p className="text-[11px] font-medium text-[#7D3A2D] sm:text-xs">
                   Día {dayData.day} · Diciembre
                 </p>
                 <h3
                   id="letter-modal-title"
-                  className="mt-1.5 font-cursive text-3xl font-bold text-[#3C1018]"
+                  className="mt-1 font-cursive text-2xl font-bold text-[#3C1018] sm:mt-1.5 sm:text-3xl"
                 >
                   {dayData.title}
                 </h3>
-                <div className="mt-2.5 h-[1px] w-20 bg-[#8F4D3E]/30" />
-                <p className="mt-3 line-clamp-3 font-cursive text-xl text-[#5B252E]">
+                <div className="mt-2 h-[1px] w-20 bg-[#8F4D3E]/30 sm:mt-2.5" />
+                <p className="mt-2 line-clamp-3 font-cursive text-lg text-[#5B252E] sm:mt-3 sm:text-xl">
                   {dayData.poem}
                 </p>
               </motion.div>
@@ -287,7 +285,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
                   transformOrigin: 'top center',
                   transformStyle: 'preserve-3d',
                 }}
-                className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[175px]"
+                className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[56%]"
               >
                 <svg
                   viewBox="0 0 460 175"
@@ -319,9 +317,9 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
                     ? { duration: 0.3 }
                     : { duration: 2, repeat: Infinity, ease: 'easeInOut' }
                 }
-                className="pointer-events-none absolute left-1/2 top-[158px] z-40 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FCE3A6] bg-gradient-to-br from-[#F3C56B] via-[#D89A3C] to-[#9E651C] shadow-[0_8px_24px_rgba(0,0,0,0.6)]"
+                className="pointer-events-none absolute left-1/2 top-[52%] z-40 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FCE3A6] bg-gradient-to-br from-[#F3C56B] via-[#D89A3C] to-[#9E651C] shadow-[0_8px_24px_rgba(0,0,0,0.6)] sm:h-16 sm:w-16"
               >
-                <Heart className="h-7 w-7 fill-[#5C121D] text-[#5C121D]" />
+                <Heart className="h-6 w-6 fill-[#5C121D] text-[#5C121D] sm:h-7 sm:w-7" />
               </motion.div>
             </div>
 
@@ -329,7 +327,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
               type="button"
               onClick={triggerOpenAnimation}
               disabled={phase !== 'sealed'}
-              className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FFD584] px-6 py-2.5 text-sm font-semibold text-[#470E18] shadow-[0_8px_24px_rgba(255,213,132,0.35)] transition-all hover:bg-[#FFE3A8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE3A8] disabled:opacity-60"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#FFD584] px-6 py-2.5 text-sm font-semibold text-[#470E18] shadow-[0_8px_24px_rgba(255,213,132,0.35)] transition-all hover:bg-[#FFE3A8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE3A8] disabled:opacity-60 sm:mt-7"
             >
               <Heart className="h-4 w-4 fill-[#470E18]" />
               <span>{phase === 'opening' ? 'Abriendo tu carta...' : 'Tocar el sello para abrir'}</span>
@@ -342,7 +340,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="parchment-note relative z-30 my-auto w-full max-w-[660px] rounded-2xl border border-[#CFA072]/60 px-6 py-8 text-[#361118] sm:px-10 sm:py-10"
+            className="parchment-note relative z-30 my-auto w-full max-w-[660px] rounded-2xl border border-[#CFA072]/60 px-5 py-7 text-[#361118] sm:px-10 sm:py-10"
           >
             {/* Floral corner decorations on opened letter */}
             <div
@@ -359,7 +357,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             </div>
 
             {/* Header metadata */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#8B4D3E]/20 pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#8B4D3E]/20 pb-3.5 sm:pb-4">
               <div className="flex items-center gap-2 text-xs font-medium text-[#7D3A2D]">
                 <span>Día {dayData.day} de diciembre</span>
                 <span aria-hidden="true">·</span>
@@ -376,7 +374,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
                 <button
                   type="button"
                   onClick={replayAnimation}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#7D3A2D] transition-colors hover:bg-[#8B4D3E]/10 hover:text-[#4A121C]"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#7D3A2D] transition-colors hover:bg-[#8B4D3E]/10 hover:text-[#4A121C]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Ver sobre y corazones</span>
@@ -384,13 +382,13 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
               )}
             </div>
 
-            <p className="mt-5 font-cursive text-2xl font-semibold text-[#7A202F]">
+            <p className="mt-4 font-cursive text-xl font-semibold text-[#7A202F] sm:mt-5 sm:text-2xl">
               Para {recipientName},
             </p>
 
             <h2
               id="letter-modal-title"
-              className="mt-1 font-cursive text-4xl font-bold leading-tight text-[#430D17] text-balance sm:text-[42px]"
+              className="mt-1 font-cursive text-3xl font-bold leading-tight text-[#430D17] text-balance sm:text-[42px]"
             >
               {dayData.title}
             </h2>
@@ -417,7 +415,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             )}
 
             {/* Cursive Poem Stanzas with staggered reveal */}
-            <div className="mt-6 space-y-5 font-cursive text-[24px] font-semibold leading-[1.55] text-[#3B131A] sm:text-[26px]">
+            <div className="mt-5 space-y-4 font-cursive text-[21px] font-semibold leading-[1.52] text-[#3B131A] sm:mt-6 sm:space-y-5 sm:text-[26px] sm:leading-[1.55]">
               {stanzas.map((stanza, idx) => (
                 <motion.p
                   key={idx}
@@ -436,30 +434,30 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             </div>
 
             {dayData.psNote && (
-              <p className="mt-6 rounded-xl bg-[#8B4D3E]/10 px-4 py-3 font-cursive text-xl font-semibold text-[#5B1E28]">
+              <p className="mt-6 rounded-xl bg-[#8B4D3E]/10 px-4 py-3 font-cursive text-lg font-semibold text-[#5B1E28] sm:text-xl">
                 P.D. {dayData.psNote}
               </p>
             )}
 
             {/* Signature: Con todo mi amor, Damir */}
-            <div className="mt-7 flex flex-col items-end border-t border-[#8B4D3E]/20 pt-5 text-right">
-              <p className="font-cursive text-2xl font-semibold text-[#5A1B26]">
+            <div className="mt-6 flex flex-col items-end border-t border-[#8B4D3E]/20 pt-4 text-right sm:mt-7 sm:pt-5">
+              <p className="font-cursive text-xl font-semibold text-[#5A1B26] sm:text-2xl">
                 {signatureLine}
               </p>
-              <p className="mt-0.5 flex items-center gap-1.5 font-cursive text-3xl font-bold text-[#430D17]">
+              <p className="mt-0.5 flex items-center gap-1.5 font-cursive text-2xl font-bold text-[#430D17] sm:text-3xl">
                 <span>{senderName}</span>
-                <Heart className="h-5 w-5 fill-[#9E1B32] text-[#9E1B32]" />
+                <Heart className="h-4 w-4 fill-[#9E1B32] text-[#9E1B32] sm:h-5 sm:w-5" />
               </p>
             </div>
 
-            {/* Footer controls */}
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#8B4D3E]/15 pt-5">
+            {/* Touch-friendly footer controls (>= 44px mobile height) */}
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#8B4D3E]/15 pt-4 sm:mt-7 sm:pt-5">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={onPrev}
                   disabled={!canGoPrev}
-                  className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#7D3A2D]/25 px-3 py-1.5 text-xs font-semibold text-[#4D1720] transition-colors hover:bg-[#8B4D3E]/10 disabled:cursor-not-allowed disabled:opacity-35"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-[#7D3A2D]/25 px-3 py-2 text-xs font-semibold text-[#4D1720] transition-colors hover:bg-[#8B4D3E]/10 disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   <span>Anterior</span>
@@ -468,7 +466,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
                   type="button"
                   onClick={onNext}
                   disabled={!canGoNext}
-                  className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#7D3A2D]/25 px-3 py-1.5 text-xs font-semibold text-[#4D1720] transition-colors hover:bg-[#8B4D3E]/10 disabled:cursor-not-allowed disabled:opacity-35"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-[#7D3A2D]/25 px-3 py-2 text-xs font-semibold text-[#4D1720] transition-colors hover:bg-[#8B4D3E]/10 disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <span>Siguiente</span>
                   <ChevronRight className="h-4 w-4" />
@@ -478,7 +476,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex min-h-10 items-center rounded-lg bg-[#6E1424] px-5 py-2 text-xs font-semibold text-[#FFF8F0] transition-colors hover:bg-[#8A1B2F] focus-visible:outline-2 focus-visible:outline-[#430D17]"
+                className="inline-flex min-h-11 items-center rounded-lg bg-[#6E1424] px-5 py-2 text-xs font-semibold text-[#FFF8F0] transition-colors hover:bg-[#8A1B2F] focus-visible:outline-2 focus-visible:outline-[#430D17]"
               >
                 Volver al calendario
               </button>
